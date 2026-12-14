@@ -80,20 +80,33 @@ public class ImageMetadata {
    public boolean hasGps(){
             return latitude != 0 && longitude != 0;
    }
-   @Override 
    
    
-   public String toString() {
-    return "ImageMetadata{" +
-            "largeur=" + largeur +
-            ", hauteur=" + hauteur +
-            ", hasAlhpa=" + hasAlpha+
-            ", marqueAppareil='" + marqueAppareil + '\'' +
-            ", modelAppareil='" + modelAppareil + '\'' +
-            ", datePriseVue=" + datePriseVue +
-            ", latitude=" + latitude +
-            ", longitude=" + longitude +
-            '}';
+   
+   @Override
+public String toString() {
+    StringBuilder sb = new StringBuilder();
+
+    sb.append("Caractéristiques :\n");
+    sb.append("  Dimensions  : ").append(largeur).append(" x ").append(hauteur).append(" px\n");
+    sb.append("  Canal alpha : ").append(hasAlpha ? "oui" : "non").append("\n");
+    sb.append("\n");
+
+    sb.append("Appareil photo :\n");
+    sb.append("  Marque      : ").append(marqueAppareil != null ? marqueAppareil : "—").append("\n");
+    sb.append("  Modèle      : ").append(modelAppareil != null ? modelAppareil : "—").append("\n");
+    sb.append("  Date prise  : ").append(datePriseVue != null ? datePriseVue : "—").append("\n");
+    sb.append("\n");
+
+    sb.append("Géolocalisation :\n");
+    if (hasGps()) {
+        sb.append("  Latitude    : ").append(latitude).append("\n");
+        sb.append("  Longitude   : ").append(longitude).append("\n");
+    } else {
+        sb.append("  Aucune donnée GPS disponible\n");
+    }
+
+    return sb.toString();
 }
     
 

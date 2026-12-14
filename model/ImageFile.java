@@ -1,7 +1,11 @@
 package model;
 
+import scanner.ImageFileFilter;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.nio.file.attribute.FileTime;
 
 
 public class ImageFile{
@@ -19,6 +23,30 @@ public class ImageFile{
            this.metadata=metadata;
 
         }
+
+ public ImageFile(Path path) {
+        this.path = path;
+
+        ImageFileFilter filtre = new ImageFileFilter();
+        String typeMime = filtre.detecterTypeMime(path);
+        if ("image/png".equals(typeMime)){
+                 this.format="PNG";
+        }else if ("image/jpeg".equals(typeMime)){
+                 this.format="JPEG"; 
+        }
+       
+
+        try {
+            this.size = Files.size(path);
+            FileTime date = Files.getLastModifiedTime(path);
+            this.dateModification = LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());
+        } catch (Exception e) {
+            throw new RuntimeException("Impossible de lire le fichier : " + e.getMessage(), e);
+        }
+
+        this.metadata = null;
+    }
+
         public void setMetadata(ImageMetadata metadata) {
             this.metadata = metadata;
         }
@@ -60,10 +88,25 @@ public class ImageFile{
            }
          }
           @Override
-           public String toString() {
-            return "ImageFile{" +"fileName='" + getFileName() + '\'' + ", format='" + format + '\'' + ", size='" + getFormattedSize() + '\'' +
-               ", dateModification=" + dateModification +", hasMetadata=" + hasMetadata() + '}';
-           }
+         
+public String toString() {
+    StringBuilder sb = new StringBuilder();
+
+    sb.append("Fichier       : ").append(getFileName()).append("\n");
+    sb.append("Chemin        : ").append(path).append("\n");
+    sb.append("Format        : ").append(format).append("\n");
+    sb.append("Taille        : ").append(getFormattedSize()).append("\n");
+    sb.append("Modifié le    : ").append(dateModification).append("\n");
+    sb.append("\n");
+
+    if (metadata != null) {
+        sb.append(metadata);
+    } else {
+        sb.append("(aucune métadonnée extraite)\n");
+    }
+
+    return sb.toString();
+}
           
            @Override
         public boolean equals(Object obj) {

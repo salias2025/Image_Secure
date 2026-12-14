@@ -20,8 +20,10 @@ public class TestSteganography {
                 return;
             }
 
+            
            
             ImageFile image = new ImageFile(
+                
                 chemin,
                 Files.probeContentType(chemin),
                 Files.size(chemin),

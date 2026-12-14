@@ -94,4 +94,39 @@ public class ImageScanner {
 
         return images;
     }
+
+    public String listerImages(Path dossier) {
+
+    if (!Files.isDirectory(dossier)) {
+        throw new IllegalArgumentException("Le chemin n'est pas un dossier valide : " + dossier);
+    }
+
+    ArrayList<ImageFile> images = scannerDossier(dossier);
+
+    StringBuilder sb = new StringBuilder();
+
+    sb.append("LISTE DES IMAGES\n");
+    sb.append("\n");
+    sb.append("Dossier  : ").append(dossier).append("\n");
+    sb.append("Trouvées : ").append(images.size()).append(" image(s)\n");
+    sb.append("\n");
+
+    if (images.isEmpty()) {
+        sb.append("Aucune image PNG ou JPEG trouvée.\n");
+    } else {
+        int i = 1;
+        for (ImageFile image : images) {
+            sb.append(i).append(". ").append(image.getFileName()).append("\n");
+            sb.append("   Chemin : ").append(image.getPath()).append("\n");
+            sb.append("   Format : ").append(image.getFormat())
+              .append("  |  Taille : ").append(image.getFormattedSize())
+              .append("  |  Modifié le : ").append(image.getDateModification())
+              .append("\n");
+            sb.append("\n");
+            i++;
+        }
+    }
+
+    return sb.toString();
+}
 }
