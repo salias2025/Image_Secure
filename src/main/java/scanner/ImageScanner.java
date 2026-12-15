@@ -12,6 +12,9 @@ import java.io.IOException;
 import java.util.stream.Stream;
 
 import model.ImageFile;
+//une classe responsable de scanner un dossier et de garder que les fichiers avec le format recherche 
+import model.JpegImage;
+import model.PngImage;
 
 public class ImageScanner {
 
@@ -57,21 +60,32 @@ public class ImageScanner {
                         String typeMime = filtre.detecterTypeMime(fichier);
 
                         String format;
+                        ImageFile image;
 
                         if ("image/png".equals(typeMime)) {
                             format = "PNG";
-                        } else {
-                            format = "JPEG";
-                        }
-
-                        // Créer l'objet ImageFile
-                        ImageFile image = new ImageFile(
+                            // Créer l'objet ImageFile
+                         image = new PngImage(
                             fichier,
                             format,
                             taille,
                             dateModification,
                             null
                         );
+                        } else {
+                            format = "JPEG";
+                             // Créer l'objet ImageFile
+                        image = new JpegImage(
+                            fichier,
+                            format,
+                            taille,
+                            dateModification,
+                            null
+                        );
+                        }
+
+                        
+                        
 
                         // Ajouter l'image à la liste
                         images.add(image);

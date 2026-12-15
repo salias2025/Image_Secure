@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.io.InputStream;
 import java.io.IOException;
 
+//classe responsable d'accepter un fichier image selon son extension et sa signature (png et jpeg) et de rejeter tout autre format
+
 public class ImageFileFilter {
 
     private ArrayList<String> setExtensions;

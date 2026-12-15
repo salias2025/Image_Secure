@@ -2,7 +2,7 @@ package cli;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+
 
 import scanner.ImageFileFilter;
 import model.ImageFile;
@@ -11,8 +11,10 @@ import metadata.ExtractorFactory;
 import metadata.MetadataExtractor;
 import scanner.ImageScanner;
 
-import scanner.ImageFileFilter;
+
 import steganography.Steganography;
+import model.JpegImage;
+import model.PngImage;
 
 public class CLI {
 
@@ -115,6 +117,20 @@ public class CLI {
         System.exit(1);
     }
 
+    private static ImageFile creerImage(Path fichier) {
+
+    ImageFileFilter filtre = new ImageFileFilter();
+    String typeMime = filtre.detecterTypeMime(fichier);
+
+    if ("image/png".equals(typeMime)) {
+        return new PngImage(fichier);
+    } else if ("image/jpeg".equals(typeMime)) {
+        return new JpegImage(fichier);
+    } else {
+        throw new IllegalArgumentException("Type de fichier non supporté : " + typeMime);
+    }
+}
+
     
 private static void afficherMetadonnees(Path fichier) {
 
@@ -129,7 +145,7 @@ private static void afficherMetadonnees(Path fichier) {
 
     ImageFile image;
     try {
-        image = new ImageFile(fichier);
+        image = creerImage(fichier);
     } catch (RuntimeException e) {
         erreur(e.getMessage());
         return;
@@ -169,7 +185,7 @@ private static void afficherMetadonnees(Path fichier) {
 
     ImageFile image;
     try {
-        image = new ImageFile(fichier);
+        image = creerImage(fichier);
     } catch (RuntimeException e) {
         erreur(e.getMessage());
         return;
@@ -213,7 +229,7 @@ private static void afficherMetadonnees(Path fichier) {
 
     ImageFile image;
     try {
-        image = new ImageFile(fichier);
+        image = creerImage(fichier);
     } catch (RuntimeException e) {
         erreur(e.getMessage());
         return;

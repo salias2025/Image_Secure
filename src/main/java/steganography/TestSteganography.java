@@ -3,7 +3,6 @@ package steganography;
 import java.nio.file.Path;
 import model.ImageFile;
 import java.time.ZoneId;
-import java.nio.file.Path;
 import java.nio.file.Files;
 
 public class TestSteganography {

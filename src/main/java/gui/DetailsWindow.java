@@ -1,0 +1,276 @@
+
+package gui;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import gui.components.AppHeader;
+import gui.components.ImageIcon;
+import gui.components.ButtonApp;
+
+
+import java.time.format.DateTimeFormatter;
+
+import metadata.ExtractorFactory;
+import metadata.MetadataExtractor;
+import model.ImageFile;
+import model.ImageMetadata;
+
+public class DetailsWindow extends JFrame {
+
+    private static final Color BLEU_FONCE = new Color(0, 60, 130);
+    private static final Color FOND = new Color(245, 248, 252);
+    private static final Color GRIS = new Color(200, 205, 212);
+    private static final String POLICE = "Segoe UI";
+    
+    
+    private ImageFile image;
+    private ImageMetadata metadata;
+    private MainWindow principale;
+
+    public DetailsWindow(ImageFile image, MainWindow principale) {
+    	 this.image = image;
+    	 this.principale = principale;
+
+        setTitle("ImageSecure - Détails de l'image");
+        setSize(950, 650);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLayout(new BorderLayout());
+        getContentPane().setBackground(FOND);
+
+        // En-tête
+        add(new AppHeader("Détails de l'image"), BorderLayout.NORTH);
+
+        // Contenu principal
+        JPanel contenu = new JPanel(new BorderLayout(20, 15));
+        contenu.setBackground(FOND);
+        contenu.setBorder(new EmptyBorder(20, 25, 20, 25));
+
+        // Zone centrale
+        JPanel centre = new JPanel(new GridLayout(1, 2, 20, 0));
+        centre.setBackground(FOND);
+
+        // Aperçu de l'image
+        JPanel apercu = new JPanel(new BorderLayout(0, 12));
+        apercu.setBackground(Color.WHITE);
+        apercu.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(GRIS),
+            new EmptyBorder(15, 15, 15, 15)
+        ));
+
+        JLabel titreApercu = new JLabel("Aperçu de l'image");
+        titreApercu.setFont(new Font(POLICE, Font.BOLD, 16));
+        titreApercu.setForeground(BLEU_FONCE);
+        apercu.add(titreApercu, BorderLayout.NORTH);
+
+        JPanel zoneApercu = new JPanel(new BorderLayout());
+        zoneApercu.setBackground(Color.WHITE);
+        zoneApercu.setBorder(BorderFactory.createLineBorder(GRIS));
+
+        JLabel placeholder = new JLabel("", SwingConstants.CENTER);
+        javax.swing.ImageIcon apercuImage = gui.components.ImageLoader.charger(image, 380, 380);
+        if (apercuImage != null) {
+            placeholder.setIcon(apercuImage);
+        } else {
+            placeholder.setIcon(new ImageIcon()); // ton icône par défaut si l'image est illisible
+        }
+
+        zoneApercu.add(placeholder, BorderLayout.CENTER);
+        apercu.add(zoneApercu, BorderLayout.CENTER);
+
+        // Panneau des informations
+        JPanel informationsPanel = new JPanel(new BorderLayout(0, 12));
+        informationsPanel.setBackground(Color.WHITE);
+        informationsPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(GRIS),
+            new EmptyBorder(15, 15, 15, 15)
+        ));
+
+        JLabel titreInformations = new JLabel("Informations générales");
+        titreInformations.setFont(new Font(POLICE, Font.BOLD, 16));
+        titreInformations.setForeground(BLEU_FONCE);
+
+        JPanel informations = new JPanel();
+        informations.setBackground(Color.WHITE);
+        informations.setLayout(new BoxLayout(informations, BoxLayout.Y_AXIS));
+        informations.setBorder(new EmptyBorder(10, 5, 10, 5));
+
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        // Informations générales
+        String[][] donnees = {
+        	    {"Nom du fichier", image.getFileName()},
+        	    {"Chemin", image.getPath().toString()},
+        	    {"Format", image.getFormat()},
+        	    {"Taille", image.getFormattedSize()},
+        	    {"Date de modification", image.getDateModification().format(fmt)}
+        	};
+        
+        for (String[] donnee : donnees) {
+
+            JLabel labelTitre = new JLabel(donnee[0]);
+            labelTitre.setFont(new Font(POLICE, Font.BOLD, 13));
+            labelTitre.setForeground(BLEU_FONCE);
+
+            JLabel labelValeur = new JLabel(donnee[1]);
+            labelValeur.setFont(new Font(POLICE, Font.PLAIN, 13));
+            labelValeur.setForeground(Color.DARK_GRAY);
+
+            JPanel ligne = new JPanel();
+            ligne.setLayout(new BoxLayout(ligne, BoxLayout.Y_AXIS));
+            ligne.setBackground(Color.WHITE);
+            ligne.setBorder(new EmptyBorder(0, 0, 12, 0));
+
+            ligne.add(labelTitre);
+            ligne.add(Box.createVerticalStrut(5));
+            ligne.add(labelValeur);
+
+            informations.add(ligne);
+        }
+
+        // Métadonnées de l'image
+        JLabel titreMetadonnees = new JLabel("Métadonnées de l'image");
+        titreMetadonnees.setFont(new Font(POLICE, Font.BOLD, 16));
+        titreMetadonnees.setForeground(BLEU_FONCE);
+        titreMetadonnees.setBorder(new EmptyBorder(10, 0, 12, 0));
+
+        informations.add(titreMetadonnees);
+        
+     // Extraction via la fabrique (choisit l'extracteur JPEG ou PNG)
+        ImageMetadata m = null;
+        try {
+            MetadataExtractor extracteur = new ExtractorFactory().creer(image);
+            if (extracteur != null) {
+                m = extracteur.extraire(image);
+            }
+        } catch (RuntimeException e) {
+            System.out.println("Métadonnées illisibles : " + e.getMessage());
+        }
+        
+        this.metadata = m;
+
+        String[][] metadonnees;
+        if (m == null) {
+            metadonnees = new String[][] { {"Métadonnées", "Indisponibles"} };
+        } else {
+            metadonnees = new String[][] {
+                {"Largeur", m.getLargeur() + " pixels"},
+                {"Hauteur", m.getHauteur() + " pixels"},
+                {"Transparence (Alpha)", m.hasAlpha() ? "Oui" : "Non"},
+                {"Marque de l'appareil", m.getMarqueAppareil() != null ? m.getMarqueAppareil() : "—"},
+                {"Modèle de l'appareil", m.getModelAppareil() != null ? m.getModelAppareil() : "—"},
+                {"Date de prise de vue", m.getDatePriseVue() != null ? m.getDatePriseVue().format(fmt) : "—"},
+                {"Latitude", m.hasGps() ? String.valueOf(m.getLatitude()) : "—"},
+                {"Longitude", m.hasGps() ? String.valueOf(m.getLongitude()) : "—"}
+            };
+        }
+
+        for (String[] donnee : metadonnees) {
+
+            JLabel labelTitre = new JLabel(donnee[0]);
+            labelTitre.setFont(new Font(POLICE, Font.BOLD, 13));
+            labelTitre.setForeground(BLEU_FONCE);
+
+            JLabel labelValeur = new JLabel(donnee[1]);
+            labelValeur.setFont(new Font(POLICE, Font.PLAIN, 13));
+            labelValeur.setForeground(Color.DARK_GRAY);
+
+            JPanel ligne = new JPanel();
+            ligne.setLayout(new BoxLayout(ligne, BoxLayout.Y_AXIS));
+            ligne.setBackground(Color.WHITE);
+            ligne.setBorder(new EmptyBorder(0, 0, 12, 0));
+
+            ligne.add(labelTitre);
+            ligne.add(Box.createVerticalStrut(5));
+            ligne.add(labelValeur);
+
+            informations.add(ligne);
+        }
+
+        informationsPanel.add(titreInformations, BorderLayout.NORTH);
+        informationsPanel.add(new JScrollPane(informations), BorderLayout.CENTER);
+
+        centre.add(apercu);
+        centre.add(informationsPanel);
+
+        contenu.add(centre, BorderLayout.CENTER);
+        add(contenu, BorderLayout.CENTER);
+
+        // Boutons en bas
+        JPanel pied = new JPanel(
+            new FlowLayout(FlowLayout.RIGHT, 12, 12)
+        );
+        pied.setBackground(FOND);
+
+        ButtonApp retour = new ButtonApp(
+            "Retour", ButtonApp.SECONDAIRE
+        );
+
+        ButtonApp cacher = new ButtonApp(
+            "Cacher un message", ButtonApp.PRINCIPAL
+        );
+
+        ButtonApp extraire = new ButtonApp(
+            "Extraire un message", ButtonApp.PRINCIPAL
+        );
+
+        retour.addActionListener(new EcouteurRetour());
+        cacher.addActionListener(new EcouteurCacher());
+        extraire.addActionListener(new EcouteurExtraire());
+
+        pied.add(retour);
+        pied.add(cacher);
+        pied.add(extraire);
+
+        add(pied, BorderLayout.SOUTH);
+    }
+    
+ // Classe interne : ferme la fenêtre au clic sur "Retour"
+    private class EcouteurRetour implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            dispose();
+        }
+    }
+    
+ // Classe interne : clic sur "Cacher un message"
+    private class EcouteurCacher implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            // Vérification 1 : seul le PNG est accepté
+            if (!"PNG".equalsIgnoreCase(image.getFormat())) {
+                erreur("La dissimulation n'est possible que sur les images PNG avec canal alpha.");
+                return;
+            }
+
+            // Vérification 2 : le PNG doit avoir un canal alpha
+            if (metadata == null || !metadata.hasAlpha()) {
+                erreur("Cette image PNG n'a pas de canal alpha, elle ne peut pas contenir de message.");
+                return;
+            }
+
+            new HideMessageWindow(image, principale).setVisible(true);
+        }
+    }
+
+    // Classe interne : clic sur "Extraire un message"
+    private class EcouteurExtraire implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // Pas de vérification ici : la fenêtre affichera "Aucun message trouvé" si besoin
+            new ExtractMessageWindow(image).setVisible(true);
+        }
+    }
+
+    // Affiche une boîte d'erreur
+    private void erreur(String message) {
+        JOptionPane.showMessageDialog(this, message, "Opération impossible", JOptionPane.ERROR_MESSAGE);
+    }
+}

@@ -2,6 +2,8 @@ package model;
 
 import java.time.LocalDateTime;
 
+//les metadonnees son representees dans une classe a part 
+
 public class ImageMetadata {
     private int largeur;
     private int hauteur;
@@ -12,6 +14,8 @@ public class ImageMetadata {
     private double latitude;
     private  double longitude;
 
+    
+    //constructeur 
     public ImageMetadata( int largeur, int hauteur, boolean hasAlpha,String marqueAppareil,String modelAppareil,
      LocalDateTime datePriseVue,double latitude,double longitude){
         this.largeur=largeur;
@@ -23,7 +27,7 @@ public class ImageMetadata {
         this.latitude=latitude;
         this.longitude=longitude;
          }
-
+//getters et setters selon le besoin 
          public int getLargeur(){
             return largeur;
          }
@@ -82,7 +86,7 @@ public class ImageMetadata {
    }
    
    
-   
+   //un to string qui sera appelle par la methode toString de la classe ImageFile 
    @Override
 public String toString() {
     StringBuilder sb = new StringBuilder();

@@ -1,0 +1,108 @@
+package gui.components;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
+import java.awt.geom.RoundRectangle2D;
+
+import javax.swing.Icon;
+
+// Logo ImageSecure : bouclier bleu + cadenas blanc
+public class LockIcon implements Icon {
+
+    private static final Color BLEU_HAUT = new Color(55, 140, 225);
+    private static final Color BLEU_BAS = new Color(0, 70, 150);
+
+    private final int width;
+    private final int height;
+
+    public LockIcon() {
+        this(40, 48);
+    }
+
+    public LockIcon(int width, int height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    @Override
+    public void paintIcon(Component c, Graphics g, int x, int y) {
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        g2.translate(x, y);
+
+        double w = width;
+        double h = height;
+
+        // ---------- Bouclier ----------
+        Path2D bouclier = new Path2D.Double();
+        bouclier.moveTo(w * 0.06, h * 0.08);
+        bouclier.quadTo(w * 0.50, h * -0.02, w * 0.94, h * 0.08);
+        bouclier.lineTo(w * 0.94, h * 0.50);
+        bouclier.curveTo(w * 0.94, h * 0.78, w * 0.72, h * 0.92, w * 0.50, h * 0.99);
+        bouclier.curveTo(w * 0.28, h * 0.92, w * 0.06, h * 0.78, w * 0.06, h * 0.50);
+        bouclier.closePath();
+
+        g2.setPaint(new GradientPaint(0, 0, BLEU_HAUT, 0, (float) h, BLEU_BAS));
+        g2.fill(bouclier);
+
+        // ---------- Cadenas (plus gros, centré un peu au-dessus du milieu) ----------
+        double cx = w / 2;
+        double corpsL = w * 0.46;
+        double corpsH = h * 0.30;
+        double corpsX = cx - corpsL / 2;
+        double corpsY = h * 0.42;
+
+        // anse : deux montants + arrondi en haut, trait épais aux bouts arrondis
+        double epaisseur = Math.max(2.0, w * 0.085);
+        double gauche = cx - corpsL * 0.30;
+        double droite = cx + corpsL * 0.30;
+        double rayon = (droite - gauche) / 2;
+        double hautArrondi = h * 0.30 + rayon;
+
+        Path2D anse = new Path2D.Double();
+        anse.moveTo(gauche, corpsY + 1);
+        anse.lineTo(gauche, hautArrondi);
+        anse.curveTo(gauche, hautArrondi - rayon * 1.33, droite, hautArrondi - rayon * 1.33, droite, hautArrondi);
+        anse.lineTo(droite, corpsY + 1);
+
+        g2.setColor(Color.WHITE);
+        g2.setStroke(new BasicStroke((float) epaisseur, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g2.draw(anse);
+
+        // corps
+        g2.fill(new RoundRectangle2D.Double(corpsX, corpsY, corpsL, corpsH, w * 0.10, w * 0.10));
+
+        // trou de serrure : rond + petite tige
+        g2.setColor(BLEU_BAS);
+        double r = corpsL * 0.13;
+        double cy = corpsY + corpsH * 0.38;
+        g2.fill(new Ellipse2D.Double(cx - r, cy - r, 2 * r, 2 * r));
+        Path2D tige = new Path2D.Double();
+        tige.moveTo(cx - r * 0.55, cy + r * 0.4);
+        tige.lineTo(cx + r * 0.55, cy + r * 0.4);
+        tige.lineTo(cx + r * 0.85, cy + corpsH * 0.38);
+        tige.lineTo(cx - r * 0.85, cy + corpsH * 0.38);
+        tige.closePath();
+        g2.fill(tige);
+
+        g2.dispose();
+    }
+
+    @Override
+    public int getIconWidth() {
+        return width;
+    }
+
+    @Override
+    public int getIconHeight() {
+        return height;
+    }
+}

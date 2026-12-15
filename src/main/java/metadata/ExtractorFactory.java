@@ -1,8 +1,9 @@
 package metadata;
 import scanner.ImageFileFilter;
 import model.ImageFile;
-import model.ImageMetadata;
 
+
+//une classe qui choisit le bon extracteur selon le vrai type de l'image
 public class ExtractorFactory {
     
     private ImageFileFilter filtre;
@@ -20,8 +21,10 @@ public class ExtractorFactory {
         if (!filtre.accepter(image.getPath())) {
             throw new IllegalArgumentException("Format d'image invalide");
         }
-
+            //on detecte le format du fichier image donne 
          String typeMime = filtre.detecterTypeMime(image.getPath());
+         
+         //on retourne le bon extracteur selon le format de l'image 
 
          if ("image/jpeg".equals(typeMime)) {
             return new JpegMetadataExtractor();

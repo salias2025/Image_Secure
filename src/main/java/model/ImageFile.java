@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.nio.file.attribute.FileTime;
 
-
+// la classe ImageFile qui representra le fichier image 
 public class ImageFile{
    private Path path;
    private String format ;
@@ -15,6 +15,7 @@ public class ImageFile{
    private  LocalDateTime dateModification;
    private ImageMetadata metadata;
 
+   //constrcuteur avec touts les attributs 
    public  ImageFile(Path path,String format , long size,LocalDateTime dateModification, ImageMetadata metadata){
            this.path=path;
            this.format=format;
@@ -23,6 +24,7 @@ public class ImageFile{
            this.metadata=metadata;
 
         }
+   //constructeur qui prend juste le chemin et s'ocuppe du reste 
 
  public ImageFile(Path path) {
         this.path = path;
@@ -46,6 +48,8 @@ public class ImageFile{
 
         this.metadata = null;
     }
+ 
+ //setters et getters pour chaque attribut selon le besoin 
 
         public void setMetadata(ImageMetadata metadata) {
             this.metadata = metadata;
@@ -87,6 +91,8 @@ public class ImageFile{
                 return String.format("%.2f Mo", taille / (1024 * 1024));
            }
          }
+        
+ //une methode to string qui nous permet de realiser un joli display pour le mode cli
           @Override
          
 public String toString() {
@@ -106,6 +112,8 @@ public String toString() {
     }
 
     return sb.toString();
+    
+  //les methodes hashCode et equals pour la comparaison 
 }
           
            @Override
@@ -130,6 +138,7 @@ public String toString() {
                 ? image.metadata == null
                 : metadata.equals(image.metadata));
             }
+          
           
         @Override
         public int hashCode() {
