@@ -7,6 +7,13 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.nio.file.attribute.FileTime;
 
+/**
+ * Représente un fichier image (PNG ou JPEG) avec ses informations de base :
+ * chemin, format, taille, date de modification et métadonnées éventuelles.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 // la classe ImageFile qui representra le fichier image 
 public class ImageFile{
    private Path path;
@@ -15,6 +22,15 @@ public class ImageFile{
    private  LocalDateTime dateModification;
    private ImageMetadata metadata;
 
+   /**
+    * Construit une image à partir de tous ses attributs.
+    *
+    * @param path             chemin du fichier image
+    * @param format           format de l'image ("PNG" ou "JPEG")
+    * @param size             taille du fichier en octets
+    * @param dateModification date de dernière modification du fichier
+    * @param metadata         métadonnées de l'image (peut être null)
+    */
    //constrcuteur avec touts les attributs 
    public  ImageFile(Path path,String format , long size,LocalDateTime dateModification, ImageMetadata metadata){
            this.path=path;
@@ -24,6 +40,13 @@ public class ImageFile{
            this.metadata=metadata;
 
         }
+   /**
+    * Construit une image à partir de son seul chemin : le format, la taille
+    * et la date de modification sont déterminés automatiquement.
+    *
+    * @param path chemin du fichier image
+    * @throws RuntimeException si le fichier ne peut pas être lu
+    */
    //constructeur qui prend juste le chemin et s'ocuppe du reste 
 
  public ImageFile(Path path) {
@@ -51,25 +74,60 @@ public class ImageFile{
  
  //setters et getters pour chaque attribut selon le besoin 
 
+        /**
+         * Définit les métadonnées de l'image.
+         *
+         * @param metadata les nouvelles métadonnées
+         */
         public void setMetadata(ImageMetadata metadata) {
             this.metadata = metadata;
         }
+        /**
+         * Renvoie le chemin du fichier.
+         *
+         * @return le chemin du fichier image
+         */
         public Path getPath(){
                   return path;
         }
+        /**
+         * Renvoie le format de l'image.
+         *
+         * @return "PNG" ou "JPEG"
+         */
         public String getFormat(){
                   return format;
         }
+        /**
+         * Renvoie la taille du fichier.
+         *
+         * @return la taille en octets
+         */
         public long getSize(){
                   return size;
         }
+        /**
+         * Renvoie la date de dernière modification du fichier.
+         *
+         * @return la date de modification
+         */
         public LocalDateTime getDateModification(){
                   return dateModification;
         }
+        /**
+         * Renvoie les métadonnées de l'image.
+         *
+         * @return les métadonnées, ou null si elles n'ont pas été extraites
+         */
         public ImageMetadata getMetadata(){
                   return metadata;
         }
 
+        /**
+         * Indique si les métadonnées ont été extraites.
+         *
+         * @return true si les métadonnées sont présentes, false sinon
+         */
         public boolean hasMetadata(){
             if (metadata!=null){
                 return true;
@@ -77,9 +135,20 @@ public class ImageFile{
                 return  false;
             }
         }
+        /**
+         * Renvoie le nom du fichier (sans le dossier).
+         *
+         * @return le nom du fichier
+         */
         public String getFileName() {
           return path.getFileName().toString();
         }
+        /**
+         * Renvoie la taille du fichier dans une forme lisible
+         * (octets, Ko ou Mo selon la taille).
+         *
+         * @return la taille formatée, par exemple "2,40 Mo"
+         */
         public String getFormattedSize() {
           double taille = size;
 
@@ -93,6 +162,11 @@ public class ImageFile{
          }
         
  //une methode to string qui nous permet de realiser un joli display pour le mode cli
+          /**
+           * Renvoie une description textuelle de l'image (utilisée par le mode console).
+           *
+           * @return le texte décrivant le fichier et ses métadonnées
+           */
           @Override
          
 public String toString() {
@@ -116,6 +190,12 @@ public String toString() {
   //les methodes hashCode et equals pour la comparaison 
 }
           
+           /**
+            * Compare cette image à un autre objet.
+            *
+            * @param obj l'objet à comparer
+            * @return true si les deux images ont les mêmes attributs, false sinon
+            */
            @Override
         public boolean equals(Object obj) {
 
@@ -140,6 +220,11 @@ public String toString() {
             }
           
           
+        /**
+         * Calcule le code de hachage de l'image, cohérent avec equals.
+         *
+         * @return le code de hachage
+         */
         @Override
         public int hashCode() {
          return java.util.Objects.hash(

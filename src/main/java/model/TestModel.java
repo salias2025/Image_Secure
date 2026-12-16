@@ -6,8 +6,21 @@ import java.nio.file.attribute.FileTime;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
+/**
+ * Classe de test manuel des classes du package model
+ * ({@link ImageFile} et {@link ImageMetadata}).
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class TestModel {
 
+    /**
+     * Point d'entrée : crée des objets de test et affiche leurs valeurs en console.
+     *
+     * @param args arguments de la ligne de commande (non utilisés)
+     * @throws Exception en cas d'erreur de lecture du fichier de test
+     */
     public static void main(String[] args) throws Exception {
 
         // Chemin de la vraie image
