@@ -1,4 +1,3 @@
-
 package gui.components;
 
 import java.awt.Color;
@@ -10,14 +9,15 @@ import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+
 public class AppHeader extends JPanel {
 
-    private static final Color BLEU_FONCE = new Color(0, 60, 130);
+    private static final Color BORDEAUX_CLAIR= new Color(165, 83, 107);
     private static final String POLICE = "Segoe UI";
 
     public AppHeader(String titre) {
 
-        setBackground(BLEU_FONCE);
+        setBackground(BORDEAUX_CLAIR);
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         setPreferredSize(new Dimension(0, 90));
 
@@ -25,11 +25,13 @@ public class AppHeader extends JPanel {
         JLabel logo = new JLabel(new LockIcon());
 
         // Titre personnalisé
+
         JLabel nom = new JLabel(titre);
         nom.setFont(new Font(POLICE, Font.BOLD, 21));
         nom.setForeground(Color.WHITE);
 
         // Centrage vertical
+
         logo.setAlignmentY(CENTER_ALIGNMENT);
         nom.setAlignmentY(CENTER_ALIGNMENT);
 
@@ -37,5 +39,6 @@ public class AppHeader extends JPanel {
         add(logo);
         add(Box.createHorizontalStrut(12));
         add(nom);
+
     }
 }

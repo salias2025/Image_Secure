@@ -15,7 +15,7 @@ public class FolderIcon implements Icon {
     private final int height;
 
     public FolderIcon() {
-        this(48, 40);
+        this(60, 50);
     }
 
     public FolderIcon(int width, int height) {

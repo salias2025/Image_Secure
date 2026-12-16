@@ -13,22 +13,27 @@ import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.Icon;
 
+
+
 // Logo ImageSecure : bouclier bleu + cadenas blanc
+
 public class LockIcon implements Icon {
 
-    private static final Color BLEU_HAUT = new Color(55, 140, 225);
-    private static final Color BLEU_BAS = new Color(0, 70, 150);
+    private static final Color BLEU_HAUT = new Color(112, 40, 60);
+    private static final Color BLEU_BAS = new Color(132, 45, 67);
 
     private final int width;
     private final int height;
-
     public LockIcon() {
+
         this(40, 48);
-    }
+        }
 
     public LockIcon(int width, int height) {
+
         this.width = width;
         this.height = height;
+
     }
 
     @Override
@@ -42,18 +47,22 @@ public class LockIcon implements Icon {
         double h = height;
 
         // ---------- Bouclier ----------
+
         Path2D bouclier = new Path2D.Double();
         bouclier.moveTo(w * 0.06, h * 0.08);
         bouclier.quadTo(w * 0.50, h * -0.02, w * 0.94, h * 0.08);
         bouclier.lineTo(w * 0.94, h * 0.50);
         bouclier.curveTo(w * 0.94, h * 0.78, w * 0.72, h * 0.92, w * 0.50, h * 0.99);
         bouclier.curveTo(w * 0.28, h * 0.92, w * 0.06, h * 0.78, w * 0.06, h * 0.50);
+
         bouclier.closePath();
 
         g2.setPaint(new GradientPaint(0, 0, BLEU_HAUT, 0, (float) h, BLEU_BAS));
         g2.fill(bouclier);
 
+
         // ---------- Cadenas (plus gros, centré un peu au-dessus du milieu) ----------
+
         double cx = w / 2;
         double corpsL = w * 0.46;
         double corpsH = h * 0.30;
@@ -61,6 +70,7 @@ public class LockIcon implements Icon {
         double corpsY = h * 0.42;
 
         // anse : deux montants + arrondi en haut, trait épais aux bouts arrondis
+
         double epaisseur = Math.max(2.0, w * 0.085);
         double gauche = cx - corpsL * 0.30;
         double droite = cx + corpsL * 0.30;
@@ -78,9 +88,11 @@ public class LockIcon implements Icon {
         g2.draw(anse);
 
         // corps
-        g2.fill(new RoundRectangle2D.Double(corpsX, corpsY, corpsL, corpsH, w * 0.10, w * 0.10));
 
+        g2.fill(new RoundRectangle2D.Double(corpsX, corpsY, corpsL, corpsH, w * 0.10, w * 0.10));
+       
         // trou de serrure : rond + petite tige
+
         g2.setColor(BLEU_BAS);
         double r = corpsL * 0.13;
         double cy = corpsY + corpsH * 0.38;
@@ -94,15 +106,25 @@ public class LockIcon implements Icon {
         g2.fill(tige);
 
         g2.dispose();
-    }
 
+    }
     @Override
+   
     public int getIconWidth() {
         return width;
-    }
 
+    }
     @Override
+   
     public int getIconHeight() {
         return height;
+
     }
+
+
+
 }
+
+
+
+
