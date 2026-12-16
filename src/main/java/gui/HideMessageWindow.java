@@ -2,6 +2,13 @@
 package gui;
 
 
+/**
+ * Fenêtre permettant de cacher un message secret dans une image
+ * à l'aide de la stéganographie.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -17,15 +24,33 @@ import model.ImageFile;
 
 public class HideMessageWindow extends JFrame {
 
+    /** Couleur bordeaux utilisée pour les titres de la fenêtre. */
 	private static final Color BORDEAUX_CLAIR = new Color(165, 83, 107);
+
+    /** Couleur de fond principale de la fenêtre. */
 	private static final Color BLANC_CASSE = new Color(250, 248, 247);
+
+    /** Couleur utilisée pour les bordures des panneaux. */
 	private static final Color GRIS_ROSE = new Color(232, 226, 227);
+
+    /** Police de caractères utilisée dans l'interface. */
     private static final String POLICE = "Segoe UI";
 
+    /** Image dans laquelle le message sera caché. */
     private ImageFile image;
+
+    /** Zone de saisie du message secret. */
     private JTextArea message;
+
+    /** Fenêtre principale de l'application. */
     private MainWindow principale;
 
+    /**
+     * Construit la fenêtre permettant de cacher un message dans une image.
+     *
+     * @param image image dans laquelle le message sera caché
+     * @param principale fenêtre principale de l'application
+     */
     public HideMessageWindow(ImageFile image, MainWindow principale) {
     	this.image = image;
     	this.principale = principale;
@@ -37,23 +62,19 @@ public class HideMessageWindow extends JFrame {
         setLayout(new BorderLayout());
         getContentPane().setBackground(BLANC_CASSE);
         
-        // En-tête
-
+        /** En-tête de la fenêtre. */
         add(new AppHeader("Cacher un message"), BorderLayout.NORTH);
 
-        // Contenu principal
-
+        /** Contenu principal de la fenêtre. */
         JPanel contenu = new JPanel(new BorderLayout(20, 15));
         contenu.setBackground(BLANC_CASSE);
         contenu.setBorder(new EmptyBorder(20, 25, 20, 25));
 
-        // Zone centrale
-
+        /** Zone centrale contenant les deux panneaux. */
         JPanel centre = new JPanel(new GridLayout(1, 2, 20, 0));
         centre.setBackground(BLANC_CASSE);
 
-        // Panneau de l'image
-
+        /** Panneau présentant l'image sélectionnée. */
         JPanel panneauImage = new JPanel(new BorderLayout(0, 12));
         panneauImage.setBackground(Color.WHITE);
         panneauImage.setBorder(BorderFactory.createCompoundBorder(
@@ -72,6 +93,8 @@ public class HideMessageWindow extends JFrame {
         zoneImage.setBorder(BorderFactory.createLineBorder(GRIS_ROSE));
 
         JLabel placeholder = new JLabel("", SwingConstants.CENTER);
+
+        /** Chargement de l'aperçu de l'image sélectionnée. */
         javax.swing.ImageIcon apercuImage = gui.components.ImageLoader.charger(image, 380, 380);
         if (apercuImage != null) {
 
@@ -79,14 +102,13 @@ public class HideMessageWindow extends JFrame {
 
         } else {
 
-            placeholder.setIcon(new ImageIcon()); // ton icône par défaut si l'image est illisible
+            placeholder.setIcon(new ImageIcon()); /** Icône affichée si l'image ne peut pas être chargée. */
 
         }
         zoneImage.add(placeholder, BorderLayout.CENTER);
         panneauImage.add(zoneImage, BorderLayout.CENTER);
 
-        // Panneau du message
-
+        /** Panneau contenant la zone de saisie du message secret. */
         JPanel panneauMessage = new JPanel(new BorderLayout(0, 12));
         panneauMessage.setBackground(Color.WHITE);
         panneauMessage.setBorder(BorderFactory.createCompoundBorder(
@@ -111,6 +133,7 @@ public class HideMessageWindow extends JFrame {
         instruction.setFont(new Font(POLICE, Font.PLAIN, 13));
         instruction.setForeground(Color.DARK_GRAY);
         
+        /** Zone de saisie du message à cacher. */
         message = new JTextArea();
         message.setFont(new Font(POLICE, Font.PLAIN, 14));
         message.setLineWrap(true);
@@ -120,31 +143,52 @@ public class HideMessageWindow extends JFrame {
         JScrollPane zoneMessage = new JScrollPane(message);
         zoneMessage.setBorder(BorderFactory.createLineBorder(GRIS_ROSE));
 
+        /** Étiquette affichant le nombre de caractères saisis. */
         JLabel compteur = new JLabel("0 caractère");
 
         compteur.setFont(new Font(POLICE, Font.PLAIN, 12));
         compteur.setForeground(Color.GRAY);
 
+        /** Écouteur mettant à jour le compteur à chaque modification du texte. */
         message.getDocument().addDocumentListener(
             new javax.swing.event.DocumentListener() {
 
-    private void actualiser() {
-          compteur.setText(
+                /**
+                 * Actualise le nombre de caractères affiché.
+                 */
+                private void actualiser() {
+                    compteur.setText(
 
-          message.getText().length() + " caractère(s)");
+                        message.getText().length() + " caractère(s)");
 
                 }
 
+                /**
+                 * Actualise le compteur après l'insertion de texte.
+                 *
+                 * @param e événement de modification du document
+                 */
                 public void insertUpdate(javax.swing.event.DocumentEvent e) {
                     actualiser();
 
                 }
 
+                /**
+                 * Actualise le compteur après la suppression de texte.
+                 *
+                 * @param e événement de modification du document
+                 */
                 public void removeUpdate(javax.swing.event.DocumentEvent e) {
 
                     actualiser();
 
                 }
+
+                /**
+                 * Actualise le compteur après une modification de style.
+                 *
+                 * @param e événement de modification du document
+                 */
                 public void changedUpdate(javax.swing.event.DocumentEvent e) {
 
                     actualiser();
@@ -167,8 +211,7 @@ public class HideMessageWindow extends JFrame {
         contenu.add(centre, BorderLayout.CENTER);
         add(contenu, BorderLayout.CENTER);
 
-        // Boutons en bas
-
+        /** Panneau inférieur contenant les boutons d'action. */
         JPanel pied = new JPanel(
 
             new FlowLayout(FlowLayout.RIGHT, 12, 12)
@@ -197,10 +240,16 @@ public class HideMessageWindow extends JFrame {
 
     }
 
- // Classe interne : bouton "Annuler"
-
+    /**
+     * Classe interne gérant l'action du bouton Annuler.
+     */
     private class EcouteurAnnuler implements ActionListener {
 
+        /**
+         * Ferme la fenêtre de saisie du message.
+         *
+         * @param e événement déclenché par le clic sur le bouton
+         */
         @Override
 
         public void actionPerformed(ActionEvent e) {
@@ -209,22 +258,31 @@ public class HideMessageWindow extends JFrame {
         }
 
     }
-    // Classe interne : bouton "Cacher le message"
 
+    /**
+     * Classe interne gérant l'action du bouton Cacher le message.
+     */
     private class EcouteurCacher implements ActionListener {
 
+        /**
+         * Vérifie le message saisi, le cache dans une copie de l'image
+         * et affiche le résultat de l'opération.
+         *
+         * @param e événement déclenché par le clic sur le bouton
+         */
         @Override
 
         public void actionPerformed(ActionEvent e) {
             String texte = message.getText();
-            // Vérification du message avant d'appeler la stéganographie
 
+            /** Vérification du message avant l'appel à la stéganographie. */
             if (texte.isEmpty()) {
                 erreur("Veuillez saisir un message.");
 
                 return;
             }
 
+            /** Vérification que tous les caractères du message appartiennent à ASCII. */
             for (int i = 0; i < texte.length(); i++) {
                 if (texte.charAt(i) > 127) {
                     erreur("Le message doit contenir uniquement des caractères ASCII (pas d'accents).");
@@ -249,14 +307,17 @@ public class HideMessageWindow extends JFrame {
 
             } catch (RuntimeException ex) {
 
-                // IllegalArgumentException (image trop petite, pas d'alpha...) ou erreur de fichier
-
+                /** Gestion des erreurs liées à l'image ou à l'opération de stéganographie. */
                 erreur(ex.getMessage());
             }
         }
     }
-    // Affiche une boîte d'erreur
 
+    /**
+     * Affiche une boîte de dialogue signalant une erreur.
+     *
+     * @param texte message décrivant l'erreur à afficher
+     */
     private void erreur(String texte) {
         JOptionPane.showMessageDialog(this, texte, "Impossible de cacher le message", JOptionPane.ERROR_MESSAGE);
     }

@@ -1,3 +1,4 @@
+
 package gui;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -9,27 +10,66 @@ import gui.components.AppHeader;
 import gui.components.ImageIcon;
 import gui.components.ButtonApp;
 import model.ImageFile;
+
+/**
+ * Fenêtre permettant d'extraire un message caché dans une image PNG.
+ * Elle affiche l'image à analyser, le résultat de l'extraction
+ * ainsi que le statut de l'opération.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class ExtractMessageWindow extends JFrame {
 
-
+    /**
+     * Couleur principale utilisée dans l'interface.
+     */
 	private static final Color BORDEAUX_CLAIR = new Color(165, 83, 107);
+
+    /**
+     * Couleur de fond de la fenêtre.
+     */
 	private static final Color BLANC_CASSE = new Color(250, 248, 247);
+
+    /**
+     * Couleur utilisée pour les bordures des composants.
+     */
 	private static final Color GRIS_ROSE = new Color(232, 226, 227);
+
+    /**
+     * Police utilisée dans l'interface graphique.
+     */
     private static final String POLICE = "Segoe UI";
 
-   
+    /**
+     * Image sur laquelle l'extraction du message sera effectuée.
+     */
     private ImageFile image;
+
+    /**
+     * Zone de texte contenant le message extrait ou le résultat de l'opération.
+     */
     private JTextArea resultat;
+
+    /**
+     * Indicateur visuel représentant l'état de l'extraction.
+     */
     private JLabel indicateur;
+
+    /**
+     * Texte indiquant le statut de l'extraction.
+     */
     private JLabel texteStatut;
 
-
-
+    /**
+     * Construit la fenêtre d'extraction d'un message caché.
+     * Initialise les composants graphiques et les boutons d'action.
+     *
+     * @param image image à analyser pour extraire un éventuel message
+     */
     public ExtractMessageWindow(ImageFile image) {
 
     	 this.image = image;
-
-
 
         setTitle("ImageSecure - Extraire un message");
         setSize(950, 650);
@@ -39,29 +79,30 @@ public class ExtractMessageWindow extends JFrame {
         getContentPane().setBackground(BLANC_CASSE);
 
 
-        // En-tête
-
+        /**
+         * Ajout de l'en-tête de la fenêtre.
+         */
         add(new AppHeader("Extraire un message"), BorderLayout.NORTH);
 
 
-
-        // Contenu principal
-
+        /**
+         * Création du panneau contenant le contenu principal.
+         */
         JPanel contenu = new JPanel(new BorderLayout(20, 15));
         contenu.setBackground(BLANC_CASSE);
         contenu.setBorder(new EmptyBorder(20, 25, 20, 25));
 
 
-
-        // Zone centrale
-
+        /**
+         * Création de la zone centrale divisée en deux panneaux.
+         */
         JPanel centre = new JPanel(new GridLayout(1, 2, 20, 0));
         centre.setBackground(BLANC_CASSE);
 
 
-
-        // Panneau de l'image
-
+        /**
+         * Création du panneau affichant l'image à analyser.
+         */
         JPanel panneauImage = new JPanel(new BorderLayout(0, 12));
         panneauImage.setBackground(Color.WHITE);
         panneauImage.setBorder(BorderFactory.createCompoundBorder(
@@ -74,14 +115,13 @@ public class ExtractMessageWindow extends JFrame {
         titreImage.setFont(new Font(POLICE, Font.BOLD, 16));
         titreImage.setForeground( BORDEAUX_CLAIR);
 
-     // Nom de l'image analysée, affiché sous le titre
-
+        /**
+         * Affichage du nom de l'image analysée sous le titre.
+         */
         JLabel nomImage = new JLabel(image.getFileName());
         nomImage.setFont(new Font(POLICE, Font.PLAIN, 13));
         nomImage.setForeground(Color.DARK_GRAY);
-        nomImage.setToolTipText(image.getPath().toString()); // chemin complet au survol
-
-
+        nomImage.setToolTipText(image.getPath().toString());
 
         JPanel enteteImage = new JPanel(new GridLayout(2, 1, 0, 2));
         enteteImage.setBackground(Color.WHITE);
@@ -90,30 +130,31 @@ public class ExtractMessageWindow extends JFrame {
         panneauImage.add(enteteImage, BorderLayout.NORTH);
 
 
-
         JPanel zoneImage = new JPanel(new BorderLayout());
         zoneImage.setBackground(new Color(248, 250, 253));
         zoneImage.setBorder(BorderFactory.createLineBorder(GRIS_ROSE));
 
 
-
+        /**
+         * Chargement et affichage de l'aperçu de l'image.
+         * Une icône par défaut est utilisée si l'image est illisible.
+         */
         JLabel placeholder = new JLabel("", SwingConstants.CENTER);
         javax.swing.ImageIcon apercuImage = gui.components.ImageLoader.charger(image, 380, 380);
         if (apercuImage != null) {
             placeholder.setIcon(apercuImage);
         } else {
-            placeholder.setIcon(new ImageIcon()); // ton icône par défaut si l'image est illisible
+            placeholder.setIcon(new ImageIcon());
         }
-
 
 
         zoneImage.add(placeholder, BorderLayout.CENTER);
         panneauImage.add(zoneImage, BorderLayout.CENTER);
 
 
-
-        // Panneau du résultat
-
+        /**
+         * Création du panneau affichant le résultat de l'extraction.
+         */
         JPanel panneauResultat = new JPanel(new BorderLayout(0, 12));
         panneauResultat.setBackground(Color.WHITE);
         panneauResultat.setBorder(BorderFactory.createCompoundBorder(
@@ -122,12 +163,10 @@ public class ExtractMessageWindow extends JFrame {
         ));
 
 
-
         JLabel titreResultat = new JLabel("Message extrait");
         titreResultat.setFont(new Font(POLICE, Font.BOLD, 16));
         titreResultat.setForeground( BORDEAUX_CLAIR);
         panneauResultat.add(titreResultat, BorderLayout.NORTH);
-
 
 
         JPanel contenuResultat = new JPanel(new BorderLayout(0, 12));
@@ -137,12 +176,13 @@ public class ExtractMessageWindow extends JFrame {
         );
 
 
-
         instruction.setFont(new Font(POLICE, Font.PLAIN, 13));
         instruction.setForeground(Color.DARK_GRAY);
 
 
-
+        /**
+         * Zone de texte destinée à afficher le message extrait.
+         */
          resultat = new JTextArea();
         resultat.setFont(new Font(POLICE, Font.PLAIN, 14));
         resultat.setLineWrap(true);
@@ -153,12 +193,13 @@ public class ExtractMessageWindow extends JFrame {
         resultat.setText("Aucun message extrait pour le moment.");
 
 
-
         JScrollPane zoneResultat = new JScrollPane(resultat);
         zoneResultat.setBorder(BorderFactory.createLineBorder(GRIS_ROSE));
 
 
-        // Statut de l'extraction
+        /**
+         * Création de la zone indiquant le statut de l'extraction.
+         */
         JPanel statut = new JPanel(
             new FlowLayout(FlowLayout.LEFT, 5, 0)
         );
@@ -167,13 +208,11 @@ public class ExtractMessageWindow extends JFrame {
         statut.setBackground(Color.WHITE);
 
 
-
         indicateur = new JLabel("●");
         indicateur.setForeground(new Color(180, 180, 180));
         texteStatut = new JLabel("En attente d'une extraction");
         texteStatut.setFont(new Font(POLICE, Font.PLAIN, 12));
         texteStatut.setForeground(Color.GRAY);
-
 
 
         statut.add(indicateur);
@@ -189,9 +228,9 @@ public class ExtractMessageWindow extends JFrame {
         add(contenu, BorderLayout.CENTER);
 
 
-
-        // Boutons en bas
-
+        /**
+         * Création du panneau inférieur contenant les boutons d'action.
+         */
         JPanel pied = new JPanel(
             new FlowLayout(FlowLayout.RIGHT, 12, 12)
         );
@@ -203,11 +242,9 @@ public class ExtractMessageWindow extends JFrame {
         );
 
 
-
         ButtonApp extraire = new ButtonApp(
             "Extraire le message", ButtonApp.PRINCIPAL
         );
-
 
 
         annuler.addActionListener(new EcouteurAnnuler());
@@ -218,30 +255,46 @@ public class ExtractMessageWindow extends JFrame {
 
     }
 
-    
-
- // Classe interne : bouton "Annuler"
-
+    /**
+     * Classe interne gérant le clic sur le bouton « Annuler ».
+     * Elle permet de fermer la fenêtre d'extraction.
+     */
     private class EcouteurAnnuler implements ActionListener {
         @Override
 
+        /**
+         * Ferme la fenêtre d'extraction.
+         *
+         * @param e événement déclenché par le clic sur le bouton
+         */
         public void actionPerformed(ActionEvent e) {
             dispose();
         }
 
     }
 
-    
-
- // Classe interne : bouton "Extraire le message"
-
+    /**
+     * Classe interne gérant le clic sur le bouton « Extraire le message ».
+     * Elle vérifie le format de l'image, lance l'extraction
+     * et affiche le résultat ou un message d'échec.
+     */
     private class EcouteurExtraire implements ActionListener {
 
         @Override
+
+        /**
+         * Effectue l'extraction du message caché dans l'image.
+         * Vérifie d'abord que l'image est au format PNG,
+         * puis traite les éventuelles erreurs d'extraction.
+         *
+         * @param e événement déclenché par le clic sur le bouton
+         */
         public void actionPerformed(ActionEvent e) {
 
-            // Vérification : l'extraction n'a de sens que sur un PNG
-
+            /**
+             * Vérification du format de l'image :
+             * seules les images PNG sont acceptées.
+             */
             if (!"PNG".equalsIgnoreCase(image.getFormat())) {
                 afficherEchec("Aucun message : seules les images PNG peuvent contenir un message.");
                 return;
@@ -252,20 +305,26 @@ public class ExtractMessageWindow extends JFrame {
                 Steganography steganographie = new Steganography();
                 String message = steganographie.extraireMessage(image);
 
-                // Succès
-
+                /**
+                 * Mise à jour de l'interface après une extraction réussie.
+                 */
                 resultat.setText(message);
                 indicateur.setForeground(new Color(40, 160, 70));
                 texteStatut.setText("Message trouvé (" + message.length() + " caractère(s))");
 
             } catch (IllegalArgumentException ex) {
 
-                // Aucun message valide dans l'image
-
+                /**
+                 * Affichage d'un échec lorsqu'aucun message valide
+                 * n'est trouvé dans l'image.
+                 */
                 afficherEchec("Aucun message trouvé dans cette image.");
 
             } catch (RuntimeException ex) {
-                // Problème technique (lecture du fichier)
+                /**
+                 * Affichage d'une erreur technique survenue pendant
+                 * la lecture du fichier ou l'extraction.
+                 */
                 afficherEchec("Erreur lors de l'extraction : " + ex.getMessage());
 
             }
@@ -273,9 +332,12 @@ public class ExtractMessageWindow extends JFrame {
     }
 
 
-
-    // Affiche un échec dans la zone de résultat et dans le statut
-
+    /**
+     * Affiche un message d'échec dans la zone de résultat
+     * et met à jour le statut de l'extraction.
+     *
+     * @param texte texte décrivant l'échec rencontré
+     */
     private void afficherEchec(String texte) {
         resultat.setText(texte);
         indicateur.setForeground(new Color(200, 50, 50));
@@ -284,4 +346,3 @@ public class ExtractMessageWindow extends JFrame {
     }
 
 }
-

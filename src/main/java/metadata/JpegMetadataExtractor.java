@@ -25,13 +25,29 @@ import java.time.ZoneId;
 import java.util.Date;
 
 
-
+/**
+ * Extracteur de métadonnées pour les images JPEG : dimensions, canal alpha,
+ * marque et modèle de l'appareil, date de prise de vue et position GPS (format EXIF).
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class JpegMetadataExtractor implements MetadataExtractor {
 
+    /**
+     * Construit un extracteur de métadonnées JPEG.
+     */
     public JpegMetadataExtractor(){
 
     };
 
+    /**
+     * Extrait les métadonnées d'une image JPEG.
+     *
+     * @param image l'image JPEG à analyser
+     * @return les métadonnées extraites (les valeurs absentes sont null ou 0)
+     * @throws RuntimeException si l'image ne peut pas être lue ou analysée
+     */
     @Override
     public ImageMetadata extraire(ImageFile image) {
 

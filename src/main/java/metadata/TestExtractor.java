@@ -1,4 +1,3 @@
-
 package metadata;
 
 import model.ImageFile;
@@ -10,8 +9,22 @@ import java.nio.file.attribute.FileTime;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
+/**
+ * Classe de test manuel de {@link ExtractorFactory} et des extracteurs
+ * de métadonnées.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class TestExtractor {
 
+    /**
+     * Point d'entrée : choisit un extracteur, extrait les métadonnées
+     * d'une image de test et les affiche en console.
+     *
+     * @param args arguments de la ligne de commande (non utilisés)
+     * @throws Exception en cas d'erreur de lecture du fichier de test
+     */
     public static void main(String[] args) throws Exception {
 
         

@@ -24,11 +24,28 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 
+/**
+ * Extracteur de métadonnées pour les images PNG : dimensions, canal alpha,
+ * marque et modèle de l'appareil, date de prise de vue et position GPS (format EXIF).
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class PngMetadataExtractor implements MetadataExtractor{
 
+    /**
+     * Construit un extracteur de métadonnées PNG.
+     */
     public PngMetadataExtractor(){
 
     }
+    /**
+     * Extrait les métadonnées d'une image PNG.
+     *
+     * @param image l'image PNG à analyser
+     * @return les métadonnées extraites (les valeurs absentes sont null ou 0)
+     * @throws RuntimeException si l'image ne peut pas être lue ou analysée
+     */
     @Override
     public ImageMetadata extraire(ImageFile image) {
 

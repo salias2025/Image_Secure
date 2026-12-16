@@ -1,5 +1,4 @@
 
-
 package scanner;
 
 import java.util.ArrayList;
@@ -12,42 +11,77 @@ import java.io.IOException;
 import java.util.stream.Stream;
 
 import model.ImageFile;
-//une classe responsable de scanner un dossier et de garder que les fichiers avec le format recherche 
 import model.JpegImage;
 import model.PngImage;
 
+/**
+ * Parcourt un dossier et ses sous-dossiers afin de rechercher les fichiers
+ * images correspondant aux formats acceptés (PNG et JPEG).
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class ImageScanner {
 
     private ImageFileFilter filtre;
 
+    /**
+     * Construit un scanner en initialisant le filtre utilisé pour vérifier
+     * les fichiers images.
+     */
     public ImageScanner() {
         filtre = new ImageFileFilter();
     }
 
+    /**
+     * Parcourt un dossier et tous ses sous-dossiers pour rechercher
+     * les images PNG et JPEG acceptées.
+     * Pour chaque image trouvée, récupère sa taille, sa date de modification
+     * et son format, puis crée l'objet correspondant.
+     *
+     * @param path chemin du dossier à scanner
+     * @return la liste des images trouvées, ou une liste vide si le chemin
+     *         ne correspond pas à un dossier valide
+     */
     public ArrayList<ImageFile> scannerDossier(Path path) {
 
         ArrayList<ImageFile> images = new ArrayList<>();
 
-        // Vérifier que le chemin correspond à un dossier
+        /**
+         * Vérifie que le chemin fourni correspond bien à un dossier.
+         */
         if (path == null || !Files.isDirectory(path)) {
             return images;
         }
 
-        // Parcourir le dossier et tous ses sous-dossiers
+        /**
+         * Parcourt le dossier et l'ensemble de ses sous-dossiers
+         * afin de récupérer les fichiers qu'ils contiennent.
+         */
         try  {
                  Stream<Path> fichiers = Files.walk(path);
-            // Convertir le Stream en liste pour utiliser la boucle for
+            /**
+             * Convertit le flux de fichiers en liste afin de pouvoir
+             * parcourir les chemins avec une boucle for.
+             */
             for (Path fichier : fichiers.toList()) {
 
-                // Vérifier si le fichier est une image acceptée
+                /**
+                 * Vérifie si le fichier correspond à une image acceptée
+                 * par le filtre.
+                 */
                 if (filtre.accepter(fichier)) {
 
                     try {
 
-                        // Récupérer la taille du fichier
+                        /**
+                         * Récupère la taille du fichier en octets.
+                         */
                         long taille = Files.size(fichier);
 
-                        // Récupérer la date de modification
+                        /**
+                         * Récupère la date de dernière modification du fichier.
+                         */
                         FileTime date = Files.getLastModifiedTime(fichier);
 
                         LocalDateTime dateModification =
@@ -56,7 +90,10 @@ public class ImageScanner {
                                 ZoneId.systemDefault()
                             );
 
-                        // Convertir le type MIME en format simple
+                        /**
+                         * Détecte le type MIME du fichier afin de déterminer
+                         * son format.
+                         */
                         String typeMime = filtre.detecterTypeMime(fichier);
 
                         String format;
@@ -64,7 +101,10 @@ public class ImageScanner {
 
                         if ("image/png".equals(typeMime)) {
                             format = "PNG";
-                            // Créer l'objet ImageFile
+                            /**
+                             * Crée un objet PngImage contenant les informations
+                             * récupérées sur le fichier.
+                             */
                          image = new PngImage(
                             fichier,
                             format,
@@ -74,7 +114,10 @@ public class ImageScanner {
                         );
                         } else {
                             format = "JPEG";
-                             // Créer l'objet ImageFile
+                            /**
+                             * Crée un objet JpegImage contenant les informations
+                             * récupérées sur le fichier.
+                             */
                         image = new JpegImage(
                             fichier,
                             format,
@@ -84,10 +127,9 @@ public class ImageScanner {
                         );
                         }
 
-                        
-                        
-
-                        // Ajouter l'image à la liste
+                        /**
+                         * Ajoute l'image trouvée à la liste des images scannées.
+                         */
                         images.add(image);
 
                     } catch (IOException e) {
@@ -109,6 +151,16 @@ public class ImageScanner {
         return images;
     }
 
+    /**
+     * Génère une liste textuelle des images trouvées dans un dossier,
+     * avec leurs principales informations : nom, chemin, format,
+     * taille et date de modification.
+     *
+     * @param dossier chemin du dossier à parcourir
+     * @return une représentation textuelle de la liste des images trouvées
+     * @throws IllegalArgumentException si le chemin ne correspond pas
+     *         à un dossier valide
+     */
     public String listerImages(Path dossier) {
 
     if (!Files.isDirectory(dossier)) {

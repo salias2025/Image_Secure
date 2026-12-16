@@ -1,3 +1,4 @@
+
 package gui;
 
 import java.awt.BorderLayout;
@@ -39,35 +40,101 @@ import model.ImageFile;
 import scanner.ImageScanner;
 import steganography.History;
 
-
+/**
+ * Fenêtre principale de l'application ImageSecure.
+ * Elle permet de sélectionner un dossier, de scanner les images,
+ * d'afficher les résultats et d'accéder aux détails des images
+ * ainsi qu'à l'historique des images contenant un message caché.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class MainWindow extends JFrame {
 
 
 	
-	// Couleurs de l'application
+	/**
+	 * Couleur principale de l'application.
+	 */
 	private static final Color BORDEAUX = new Color(132, 45, 67);
+
+	/**
+	 * Couleur bordeaux claire utilisée dans l'interface.
+	 */
 	private static final Color BORDEAUX_CLAIR = new Color(165, 83, 107);
+
+	/**
+	 * Couleur rose poudré utilisée pour la sélection des lignes.
+	 */
 	private static final Color ROSE_POUDRE = new Color(240, 223, 226);
+
+	/**
+	 * Couleur de fond de l'application.
+	 */
 	private static final Color BLANC_CASSE = new Color(250, 248, 247);
+
+	/**
+	 * Couleur des bordures des composants.
+	 */
 	private static final Color GRIS_ROSE = new Color(232, 226, 227);
 
 
 
+    /**
+     * Champ de texte contenant le chemin du dossier sélectionné.
+     */
     private JTextField txtDossier;
+
+    /**
+     * Bouton permettant de parcourir le dossier.
+     */
     private JButton btnParcourir;
+
+    /**
+     * Panneau contenant la liste des images trouvées.
+     */
     private JPanel panelGrille;
+
+    /**
+     * Étiquette affichant le statut des opérations.
+     */
     private JLabel lblStatut;
     
+    /**
+     * Format utilisé pour afficher les dates de modification des images.
+     */
     private static final DateTimeFormatter FORMAT_DATE =
     	    DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+    /**
+     * Scanner chargé de rechercher les images dans un dossier.
+     */
     private ImageScanner scanner = new ImageScanner();
+
+    /**
+     * Ligne actuellement sélectionnée dans la liste des images.
+     */
     private JPanel ligneSelectionnee = null;
+
+    /**
+     * Gestionnaire de l'historique des images contenant un message caché.
+     */
     private History history = new History();
+
+    /**
+     * Bouton permettant d'afficher l'historique.
+     */
     private ButtonApp btnHistorique;
 
+    /**
+     * Construit la fenêtre principale de l'application.
+     * Initialise les composants graphiques, les panneaux
+     * et les écouteurs associés aux boutons.
+     */
     public MainWindow() {
-        // Configuration de la fenêtre
+        /**
+         * Configuration générale de la fenêtre.
+         */
     	
         setTitle("ImageSecure");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -75,14 +142,16 @@ public class MainWindow extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // ---------- HAUT : bandeau réutilisable ----------
-
+        /**
+         * Ajout du bandeau supérieur réutilisable.
+         */
         add(new AppHeader("Image Secure"), BorderLayout.NORTH);
 
 
 
-        // ---------- CENTRE ----------
-
+        /**
+         * Création du panneau central de l'application.
+         */
         JPanel centre = new JPanel(new BorderLayout(10, 12));
         centre.setBackground(BLANC_CASSE);
         centre.setBorder(
@@ -91,7 +160,9 @@ public class MainWindow extends JFrame {
 
 
 
-        // Ligne de sélection du dossier
+        /**
+         * Création de la ligne permettant de sélectionner un dossier.
+         */
         JPanel ligneDossier = new JPanel(new BorderLayout(10, 0));
         ligneDossier.setOpaque(false);
         txtDossier = new JTextField();
@@ -120,8 +191,9 @@ public class MainWindow extends JFrame {
 
 
 
-        // ---------- LISTE DES IMAGES ----------
-
+        /**
+         * Création de la zone contenant la liste des images.
+         */
         JPanel gauche = new JPanel(new BorderLayout(0, 6));
         gauche.setOpaque(false);
         JLabel lblContenu = new JLabel("Contenu du dossier");
@@ -133,7 +205,11 @@ public class MainWindow extends JFrame {
 
         gauche.add(lblContenu, BorderLayout.NORTH);
 
-        panelGrille = new JPanel(new GridLayout(0, 1, 0, 8)); // 1 colonne = une ligne par élément
+        /**
+         * Création de la grille contenant les images.
+         * Une seule colonne est utilisée pour afficher une image par ligne.
+         */
+        panelGrille = new JPanel(new GridLayout(0, 1, 0, 8));
         panelGrille.setBackground(Color.WHITE);
         panelGrille.setBorder(
             BorderFactory.createEmptyBorder(12, 12, 12, 12)
@@ -153,8 +229,9 @@ public class MainWindow extends JFrame {
 
 
 
-        // ---------- PANNEAU DROIT ----------
-
+        /**
+         * Création du panneau latéral droit.
+         */
         JPanel carte = new JPanel(new BorderLayout());
         carte.setBackground(BORDEAUX_CLAIR);
         carte.setPreferredSize(new Dimension(220, 0));
@@ -165,14 +242,18 @@ public class MainWindow extends JFrame {
 
 
 
-        // Cadenas blanc
+        /**
+         * Affichage de l'icône représentant un dossier.
+         */
         contenu.add(
             new JLabel(new  FolderIcon(), SwingConstants.CENTER)
         );
 
 
 
-        // Message d'invitation
+        /**
+         * Affichage du message invitant l'utilisateur à sélectionner une image.
+         */
         JLabel lblInvite = new JLabel(
             "<html><div style='text-align:center'>" +
             "Sélectionnez une image<br>" +
@@ -190,7 +271,10 @@ public class MainWindow extends JFrame {
         carte.add(contenu, BorderLayout.CENTER);
         centre.add(carte, BorderLayout.EAST);
         add(centre, BorderLayout.CENTER);
-        // ---------- BAS : BARRE D'ETAT ----------
+
+        /**
+         * Création de la barre d'état située en bas de la fenêtre.
+         */
         lblStatut = new JLabel(
         		"Choisissez un dossier puis cliquez sur Parcourir"
         );
@@ -211,6 +295,9 @@ public class MainWindow extends JFrame {
 
       
 
+        /**
+         * Association des écouteurs aux boutons et au champ de texte.
+         */
         EcouteurParcourir ecouteur = new EcouteurParcourir();
         btnParcourir.addActionListener(ecouteur);
         txtDossier.addActionListener(ecouteur);
@@ -221,10 +308,16 @@ public class MainWindow extends JFrame {
 
 
  
-    // Lit le dossier tapé, scanne les images et les affiche
+    /**
+     * Lit le chemin saisi, vérifie le dossier, lance le scan des images
+     * et affiche les résultats dans la grille.
+     */
     private void parcourir() {
         String texte = txtDossier.getText().trim();
-        // 1. Vérifier que le dossier existe
+
+        /**
+         * Vérification de l'existence et de la validité du dossier.
+         */
         try {
             if (texte.isEmpty() || !Files.isDirectory(Path.of(texte))) {
                 erreur("Ce dossier n'existe pas : " + texte);
@@ -237,21 +330,30 @@ public class MainWindow extends JFrame {
 
         }
 
-        // 2. Le scanner cherche les images (sous-dossiers inclus, filtre PNG/JPEG)
+        /**
+         * Recherche des images dans le dossier et ses sous-dossiers.
+         * Le scanner prend en charge les formats PNG et JPEG.
+         */
         ArrayList<ImageFile> images = scanner.scannerDossier(Path.of(texte));
-         // 3. Vider l'ancienne liste
 
+        /**
+         * Suppression de l'ancienne liste d'images affichée.
+         */
         panelGrille.removeAll();
         ligneSelectionnee = null;
-        // 4. Une ligne par image trouvée
+
+        /**
+         * Création d'une ligne pour chaque image trouvée.
+         */
         for (ImageFile image : images) {
             panelGrille.add(creerLigne(image));
         }
 
 
 
-        // 5. Redessiner et mettre à jour la barre d'état
-
+        /**
+         * Actualisation de la grille et mise à jour de la barre d'état.
+         */
         panelGrille.revalidate();
         panelGrille.repaint();
         lblStatut.setText(images.size() + " image(s) trouvée(s) dans ce dossier");
@@ -260,15 +362,21 @@ public class MainWindow extends JFrame {
 
 
 
-    // Affiche une boîte d'erreur
+    /**
+     * Affiche une boîte de dialogue contenant un message d'erreur.
+     *
+     * @param message message d'erreur à afficher
+     */
     private void erreur(String message) {
         JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
     }
 
     
 
- // Affiche les images contenant un message caché (lues depuis le CSV)
-
+    /**
+     * Affiche les images contenant un message caché,
+     * récupérées depuis l'historique CSV.
+     */
     private void afficherHistorique() {
         ArrayList<ImageFile> images = history.getImages();
         panelGrille.removeAll();
@@ -288,8 +396,13 @@ public class MainWindow extends JFrame {
 
     
 
- //// Enregistre la copie dans l'historique CSV et l'ajoute à la liste
-
+    /**
+     * Enregistre une copie d'image dans l'historique CSV
+     * et l'ajoute à la liste affichée.
+     *
+     * @param copie copie de l'image contenant le message caché
+     * @param original image originale utilisée pour la dissimulation
+     */
     public void ajouterImage(ImageFile copie, ImageFile original) {
 
         history.add(copie, original);
@@ -302,18 +415,25 @@ public class MainWindow extends JFrame {
 
     
 
-    // Crée une ligne : icône à gauche, infos de l'image à droite
-
+    /**
+     * Crée une ligne représentant une image dans la liste.
+     * La ligne contient une icône, le nom du fichier
+     * et ses principales informations.
+     *
+     * @param image image dont les informations doivent être affichées
+     * @return panneau représentant la ligne de l'image
+     */
     private JPanel creerLigne(ImageFile image) {
 
         JPanel ligne = new JPanel(new BorderLayout(15, 0));
         ligne.setPreferredSize(new Dimension(0, 80));
-        ligne.setToolTipText(image.getPath().toString()); // chemin complet au survol
+        ligne.setToolTipText(image.getPath().toString());
 
 
 
-        // Gauche : icône
-
+        /**
+         * Création de la partie gauche contenant l'icône de l'image.
+         */
         JLabel icone = new JLabel(new ImageIcon());
         icone.setPreferredSize(new Dimension(90, 0));
         icone.setHorizontalAlignment(SwingConstants.CENTER);
@@ -321,8 +441,9 @@ public class MainWindow extends JFrame {
 
 
 
-        // Droite : nom + détails
-
+        /**
+         * Création de la partie droite contenant le nom et les détails de l'image.
+         */
         JPanel infos = new JPanel(new GridLayout(2, 1));
         infos.setOpaque(false);
 
@@ -346,7 +467,10 @@ public class MainWindow extends JFrame {
 
 
 
-        // Clic simple : surbrillance / double-clic : détails
+        /**
+         * Ajout d'un écouteur permettant de gérer la sélection
+         * et l'ouverture des détails par double-clic.
+         */
         ligne.addMouseListener(new EcouteurLigne(ligne, image));
         return ligne;
 
@@ -354,8 +478,11 @@ public class MainWindow extends JFrame {
 
     
 
-    // Surligne la ligne cliquée et retire la surbrillance de l'ancienne
-
+    /**
+     * Sélectionne une ligne et retire la surbrillance de l'ancienne ligne sélectionnée.
+     *
+     * @param ligne panneau correspondant à la ligne à sélectionner
+     */
     private void selectionner(JPanel ligne) {
 
         if (ligneSelectionnee != null) {
@@ -369,8 +496,14 @@ public class MainWindow extends JFrame {
 
     
 
-    // Style d'une ligne : sélectionnée (bleu + bordure), survolée (bleu clair), normale (blanc)
-
+    /**
+     * Applique un style graphique à une ligne selon son état :
+     * sélectionnée, survolée ou normale.
+     *
+     * @param ligne panneau auquel appliquer le style
+     * @param selectionnee indique si la ligne est sélectionnée
+     * @param survol indique si la souris survole la ligne
+     */
     private void appliquerStyle(JPanel ligne, boolean selectionnee, boolean survol) {
         if (selectionnee) {
             ligne.setBackground(ROSE_POUDRE);
@@ -394,25 +527,48 @@ public class MainWindow extends JFrame {
 
     
 
-    // Classe interne : réagit au clic sur "Parcourir" et à la touche Entrée
-
+    /**
+     * Classe interne gérant le clic sur le bouton « Parcourir »
+     * ainsi que l'appui sur la touche Entrée dans le champ de texte.
+     */
     private class EcouteurParcourir implements ActionListener {
 
+        /**
+         * Déclenche le parcours du dossier.
+         *
+         * @param e événement déclenché par le bouton ou le champ de texte
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
-            parcourir(); // appelle la méthode de MainWindow
+            parcourir();
         }
     }
 
     
 
-    
-
+    /**
+     * Classe interne gérant les interactions avec une ligne de la liste.
+     * Elle permet de sélectionner une image, de modifier son apparence
+     * au survol et d'ouvrir ses détails par double-clic.
+     */
     private class EcouteurLigne extends MouseAdapter {
 
+        /**
+         * Ligne sur laquelle les interactions sont effectuées.
+         */
         private JPanel ligne;
+
+        /**
+         * Image associée à la ligne.
+         */
         private ImageFile image;
 
+        /**
+         * Construit un écouteur associé à une ligne et à son image.
+         *
+         * @param ligne panneau représentant la ligne de l'image
+         * @param image image associée à cette ligne
+         */
         public EcouteurLigne(JPanel ligne, ImageFile image) {
 
             this.ligne = ligne;
@@ -420,6 +576,13 @@ public class MainWindow extends JFrame {
 
         }
 
+        /**
+         * Gère le clic sur une ligne.
+         * Un clic simple sélectionne la ligne et un double-clic
+         * ouvre la fenêtre contenant les détails de l'image.
+         *
+         * @param e événement de clic de la souris
+         */
         @Override
 
         public void mouseClicked(MouseEvent e) {
@@ -431,25 +594,43 @@ public class MainWindow extends JFrame {
         }
 
        
+        /**
+         * Gère l'entrée de la souris sur une ligne.
+         * Applique un style de survol si la ligne n'est pas sélectionnée.
+         *
+         * @param e événement d'entrée de la souris
+         */
         @Override
         public void mouseEntered(MouseEvent e) {
-            // la souris entre : on surligne, sauf si la ligne est déjà sélectionnée
             if (ligne != ligneSelectionnee) {
                 appliquerStyle(ligne, false, true);
             }
         }
 
+        /**
+         * Gère la sortie de la souris d'une ligne.
+         * Restaure son style normal si elle n'est pas sélectionnée.
+         *
+         * @param e événement de sortie de la souris
+         */
         @Override
         public void mouseExited(MouseEvent e) {
-            // la souris sort : retour au style normal, sauf si la ligne est sélectionnée
             if (ligne != ligneSelectionnee) {
                 appliquerStyle(ligne, false, false);
             }
         }
     }
 
- // Classe interne : bouton "Historique"
+    /**
+     * Classe interne gérant le clic sur le bouton « Historique ».
+     */
     private class EcouteurHistorique implements ActionListener {
+
+        /**
+         * Affiche les images enregistrées dans l'historique.
+         *
+         * @param e événement déclenché par le clic sur le bouton
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             afficherHistorique();
@@ -459,6 +640,3 @@ public class MainWindow extends JFrame {
     
 
 }
-
-
-

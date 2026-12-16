@@ -1,3 +1,4 @@
+
 package steganography;
 
 import java.io.BufferedReader;
@@ -14,23 +15,42 @@ import java.util.Iterator;
 import model.ImageFile;
 import model.PngImage;
 
-// Garde dans un fichier CSV la liste des images contenant un message caché
+/**
+ * Gère l'historique des images contenant un message caché en enregistrant
+ * leurs chemins dans un fichier CSV.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class History {
 
     private static final String SEPARATEUR = ";";
 
-    // Le fichier CSV est créé dans le dossier de travail (racine du projet sous Eclipse)
+    /**
+     * Définit le nom du fichier CSV utilisé pour conserver l'historique.
+     * Le fichier est créé dans le dossier de travail du projet.
+     */
     private String fichier = "imagesecure_history.csv";
 
-    // Chaque ligne du fichier : "chemin_copie;chemin_original"
+    /**
+     * Contient les lignes de l'historique.
+     * Chaque ligne comporte le chemin de la copie et celui de l'image originale,
+     * séparés par un point-virgule.
+     */
     private ArrayList<String> lignes = new ArrayList<>();
 
-    // Au démarrage, on relit le fichier s'il existe
+    /**
+     * Construit l'historique et charge les données déjà enregistrées
+     * dans le fichier CSV, s'il existe.
+     */
     public History() {
         charger();
     }
 
-    // Lecture du fichier avec BufferedReader
+    /**
+     * Charge les lignes du fichier CSV dans la liste de l'historique.
+     * Si le fichier n'existe pas encore, aucune donnée n'est chargée.
+     */
     private void charger() {
         try {
             BufferedReader br = new BufferedReader(new FileReader(fichier));
@@ -41,13 +61,19 @@ public class History {
             }
             br.close();
         } catch (FileNotFoundException e) {
-            // premier lancement : pas encore de fichier, ce n'est pas une erreur
+            /**
+             * Lors du premier lancement, le fichier n'existe pas encore.
+             * Cette situation ne constitue pas une erreur.
+             */
         } catch (IOException e) {
             System.out.println("Impossible de lire l'historique : " + e.getMessage());
         }
     }
 
-    // Écriture de tout le fichier avec BufferedWriter
+    /**
+     * Enregistre toutes les lignes de la liste de l'historique
+     * dans le fichier CSV à l'aide d'un BufferedWriter.
+     */
     private void sauvegarder() {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter(fichier));
@@ -62,13 +88,24 @@ public class History {
         }
     }
 
-    // Ajoute une copie à l'historique et sauvegarde le fichier
+    /**
+     * Ajoute une image copiée à l'historique en enregistrant son chemin
+     * ainsi que celui de l'image originale, puis sauvegarde les données.
+     *
+     * @param copie image contenant le message caché
+     * @param original image originale correspondante
+     */
     public void add(ImageFile copie, ImageFile original) {
         lignes.add(copie.getPath().toAbsolutePath() + SEPARATEUR + original.getPath().toAbsolutePath());
         sauvegarder();
     }
 
-    // Renvoie les images de l'historique qui existent encore sur le disque
+    /**
+     * Récupère les images enregistrées dans l'historique qui existent
+     * toujours sur le disque.
+     *
+     * @return la liste des images existantes dans l'historique
+     */
     public ArrayList<ImageFile> getImages() {
         ArrayList<ImageFile> images = new ArrayList<>();
         Iterator<String> it = lignes.iterator();

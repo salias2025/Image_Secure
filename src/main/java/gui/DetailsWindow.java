@@ -14,34 +14,51 @@ import metadata.MetadataExtractor;
 import model.ImageFile;
 import model.ImageMetadata;
 
-
-
-
+/**
+ * Fenêtre affichant les détails d'une image sélectionnée,
+ * son aperçu, ses informations générales et ses métadonnées.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class DetailsWindow extends JFrame {
 
-	// Couleurs de l'application
+    /**
+     * Couleurs utilisées dans l'interface de la fenêtre.
+     */
+    private static final Color BORDEAUX_CLAIR = new Color(165, 83, 107);
+    private static final Color BLANC_CASSE = new Color(250, 248, 247);
+    private static final Color GRIS_ROSE = new Color(232, 226, 227);
 
-	
-
-	private static final Color BORDEAUX_CLAIR = new Color(165, 83, 107);
-	private static final Color BLANC_CASSE = new Color(250, 248, 247);
-	private static final Color GRIS_ROSE = new Color(232, 226, 227);
+    /**
+     * Police utilisée dans l'interface graphique.
+     */
     private static final String POLICE = "Segoe UI";
 
-
-
-    
-
-
+    /**
+     * Image dont les informations sont affichées.
+     */
     private ImageFile image;
+
+    /**
+     * Métadonnées extraites de l'image.
+     */
     private ImageMetadata metadata;
+
+    /**
+     * Fenêtre principale de l'application.
+     */
     private MainWindow principale;
 
-
-
-   public DetailsWindow(ImageFile image, MainWindow principale) {
-            this.image = image;
-            this.principale = principale;
+    /**
+     * Construit la fenêtre des détails d'une image.
+     *
+     * @param image image dont les détails doivent être affichés
+     * @param principale fenêtre principale de l'application
+     */
+    public DetailsWindow(ImageFile image, MainWindow principale) {
+             this.image = image;
+             this.principale = principale;
 
 
         setTitle("ImageSecure - Détails de l'image");
@@ -52,21 +69,28 @@ public class DetailsWindow extends JFrame {
         getContentPane().setBackground(BLANC_CASSE);
 
 
-        // En-tête
-      add(new AppHeader("Détails de l'image"), BorderLayout.NORTH);
+        /**
+         * Ajout de l'en-tête de la fenêtre.
+         */
+       add(new AppHeader("Détails de l'image"), BorderLayout.NORTH);
 
-       // Contenu principal
+        /**
+         * Création du panneau contenant le contenu principal.
+         */
+       JPanel contenu = new JPanel(new BorderLayout(20, 15));
+       contenu.setBackground(BLANC_CASSE);
+       contenu.setBorder(new EmptyBorder(20, 25, 20, 25));
 
-      JPanel contenu = new JPanel(new BorderLayout(20, 15));
-      contenu.setBackground(BLANC_CASSE);
-      contenu.setBorder(new EmptyBorder(20, 25, 20, 25));
 
-
-        // Zone centrale
+        /**
+         * Création de la zone centrale divisée en deux parties.
+         */
         JPanel centre = new JPanel(new GridLayout(1, 2, 20, 0));
         centre.setBackground(BLANC_CASSE);
 
-        // Aperçu de l'image
+        /**
+         * Création de la zone d'aperçu de l'image.
+         */
         JPanel apercu = new JPanel(new BorderLayout(0, 12));
         apercu.setBackground(Color.WHITE);
         apercu.setBorder(BorderFactory.createCompoundBorder(
@@ -88,15 +112,16 @@ public class DetailsWindow extends JFrame {
         if (apercuImage != null) {
             placeholder.setIcon(apercuImage);
         } else {
-            placeholder.setIcon(new ImageIcon()); // ton icône par défaut si l'image est illisible
+            placeholder.setIcon(new ImageIcon());
         }
-        
+
         zoneApercu.add(placeholder, BorderLayout.CENTER);
         apercu.add(zoneApercu, BorderLayout.CENTER);
 
 
-        // Panneau des informations
-
+        /**
+         * Création du panneau contenant les informations de l'image.
+         */
         JPanel informationsPanel = new JPanel(new BorderLayout(0, 12));
         informationsPanel.setBackground(Color.WHITE);
         informationsPanel.setBorder(BorderFactory.createCompoundBorder(
@@ -113,17 +138,21 @@ public class DetailsWindow extends JFrame {
         informations.setBorder(new EmptyBorder(10, 5, 10, 5));
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-        // Informations générales
-
+        /**
+         * Récupération des informations générales de l'image.
+         */
         String[][] donnees = {
 
-        	    {"Nom du fichier", image.getFileName()},
-        	    {"Chemin", image.getPath().toString()},
-        	    {"Format", image.getFormat()},
-        	    {"Taille", image.getFormattedSize()},
-        	    {"Date de modification", image.getDateModification().format(fmt)}
-        	};
+                {"Nom du fichier", image.getFileName()},
+                {"Chemin", image.getPath().toString()},
+                {"Format", image.getFormat()},
+                {"Taille", image.getFormattedSize()},
+                {"Date de modification", image.getDateModification().format(fmt)}
+        };
 
+        /**
+         * Affichage des informations générales sous forme de lignes.
+         */
         for (String[] donnee : donnees) {
 
             JLabel labelTitre = new JLabel(donnee[0]);
@@ -141,11 +170,12 @@ public class DetailsWindow extends JFrame {
             ligne.add(labelValeur);
             informations.add(ligne);
 
-         }
+        }
 
 
-        // Métadonnées de l'image
-
+        /**
+         * Création du titre de la section des métadonnées.
+         */
         JLabel titreMetadonnees = new JLabel("Métadonnées de l'image");
         titreMetadonnees.setFont(new Font(POLICE, Font.BOLD, 16));
         titreMetadonnees.setForeground(BORDEAUX_CLAIR);
@@ -153,7 +183,10 @@ public class DetailsWindow extends JFrame {
         informations.add(titreMetadonnees);
 
 
-     // Extraction via la fabrique (choisit l'extracteur JPEG ou PNG)
+        /**
+         * Extraction des métadonnées à l'aide de la fabrique,
+         * qui sélectionne l'extracteur adapté au format de l'image.
+         */
         ImageMetadata m = null;
         try {
             MetadataExtractor extracteur = new ExtractorFactory().creer(image);
@@ -167,6 +200,11 @@ public class DetailsWindow extends JFrame {
         }
 
         this.metadata = m;
+
+        /**
+         * Préparation des métadonnées à afficher.
+         * Si aucune métadonnée n'est disponible, un message l'indique.
+         */
         String[][] metadonnees;
         if (m == null) {
             metadonnees = new String[][] { {"Métadonnées", "Indisponibles"} };
@@ -184,6 +222,9 @@ public class DetailsWindow extends JFrame {
             };
         }
 
+        /**
+         * Affichage des métadonnées sous forme de lignes.
+         */
         for (String[] donnee : metadonnees) {
 
             JLabel labelTitre = new JLabel(donnee[0]);
@@ -209,16 +250,17 @@ public class DetailsWindow extends JFrame {
         contenu.add(centre, BorderLayout.CENTER);
         add(contenu, BorderLayout.CENTER);
 
-      // Boutons en bas
-
+        /**
+         * Création du panneau inférieur contenant les boutons d'action.
+         */
         JPanel pied = new JPanel(
             new FlowLayout(FlowLayout.RIGHT, 12, 12)
-      );
+        );
 
-           pied.setBackground(BLANC_CASSE);
-           ButtonApp retour = new ButtonApp(
-          "Retour", ButtonApp.SECONDAIRE
-          );
+        pied.setBackground(BLANC_CASSE);
+        ButtonApp retour = new ButtonApp(
+            "Retour", ButtonApp.SECONDAIRE
+        );
 
         ButtonApp cacher = new ButtonApp(
             "Cacher un message", ButtonApp.PRINCIPAL
@@ -237,11 +279,10 @@ public class DetailsWindow extends JFrame {
 
     }
 
-
- // Classe interne : ferme la fenêtre au clic sur "Retour"
-
-
-
+    /**
+     * Classe interne gérant le clic sur le bouton « Retour ».
+     * Elle ferme la fenêtre des détails.
+     */
     private class EcouteurRetour implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -249,21 +290,27 @@ public class DetailsWindow extends JFrame {
         }
     }
 
- // Classe interne : clic sur "Cacher un message"
+    /**
+     * Classe interne gérant le clic sur le bouton « Cacher un message ».
+     * Elle vérifie les conditions nécessaires avant d'ouvrir
+     * la fenêtre de dissimulation.
+     */
     private class EcouteurCacher implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            // Vérification 1 : seul le PNG est accepté
-
+            /**
+             * Vérification : seul le format PNG est accepté.
+             */
             if (!"PNG".equalsIgnoreCase(image.getFormat())) {
                 erreur("La dissimulation n'est possible que sur les images PNG avec canal alpha.");
                 return;
             }
 
-            // Vérification 2 : le PNG doit avoir un canal alpha
-
+            /**
+             * Vérification : l'image PNG doit posséder un canal alpha.
+             */
             if (metadata == null || !metadata.hasAlpha()) {
 
                 erreur("Cette image PNG n'a pas de canal alpha, elle ne peut pas contenir de message.");
@@ -275,26 +322,32 @@ public class DetailsWindow extends JFrame {
     }
 
 
-    // Classe interne : clic sur "Extraire un message"
-
+    /**
+     * Classe interne gérant le clic sur le bouton « Extraire un message ».
+     * Elle ouvre la fenêtre permettant d'extraire un message caché.
+     */
     private class EcouteurExtraire implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            // Pas de vérification ici : la fenêtre affichera "Aucun message trouvé" si besoin
-
+            /**
+             * Aucune vérification préalable n'est effectuée ici.
+             * La fenêtre d'extraction affiche un message si aucun
+             * message caché n'est trouvé.
+             */
             new ExtractMessageWindow(image).setVisible(true);
         }
 
     }
 
-    // Affiche une boîte d'erreur
-
+    /**
+     * Affiche une boîte de dialogue signalant une erreur.
+     *
+     * @param message message d'erreur à afficher
+     */
     private void erreur(String message) {
         JOptionPane.showMessageDialog(this, message, "Opération impossible", JOptionPane.ERROR_MESSAGE);
 
     }
 
 }
-
-

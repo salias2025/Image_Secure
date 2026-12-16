@@ -1,3 +1,4 @@
+
 package cli;
 
 import java.nio.file.Files;
@@ -16,8 +17,23 @@ import steganography.Steganography;
 import model.JpegImage;
 import model.PngImage;
 
+/**
+ * Représente l'interface en ligne de commande de l'application ImageSecure.
+ * Permet de gérer les images, consulter leurs métadonnées et effectuer
+ * des opérations de dissimulation et d'extraction de messages.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class CLI {
 
+    /**
+     * Point d'entrée du programme en ligne de commande.
+     * Analyse les arguments fournis par l'utilisateur et exécute
+     * l'opération correspondante.
+     *
+     * @param args arguments transmis au programme
+     */
     public static void main(String[] args) {
 
         if (args.length == 0) {
@@ -67,11 +83,17 @@ public class CLI {
             return;
         }
 
-        // Option inconnue
+        /**
+         * Affiche un message lorsque l'option fournie
+         * ne correspond à aucune commande reconnue.
+         */
         System.out.println("Option inconnue : " + args[0]);
     }
 
-//helper methods
+/**
+ * Affiche les différentes commandes disponibles dans l'application
+ * ainsi que leur syntaxe et leur rôle.
+ */
     private static void afficherAide() {
         System.out.println("PHOTO MANAGER - MODE CONSOLE");
         System.out.println();
@@ -99,6 +121,12 @@ public class CLI {
         System.out.println("      Lance l'interface graphique.");
     }
 
+/**
+ * Parcourt un dossier et affiche la liste des images PNG et JPEG
+ * trouvées dans ce dossier et ses sous-dossiers.
+ *
+ * @param dossier chemin du dossier à parcourir
+ */
     private static void listerImages(Path dossier) {
 
     if (!Files.isDirectory(dossier)) {
@@ -110,13 +138,27 @@ public class CLI {
 }
 
     
-    
+/**
+ * Affiche un message d'erreur et rappelle à l'utilisateur
+ * comment accéder à l'aide de l'application.
+ *
+ * @param message description de l'erreur à afficher
+ */
     private static void erreur(String message) {
         System.err.println("Erreur : " + message);
         System.err.println("Utilisez -h ou --help pour afficher l'aide.");
         System.exit(1);
     }
 
+/**
+ * Crée un objet ImageFile adapté au format du fichier fourni.
+ * Détecte le type MIME et utilise la classe correspondante
+ * pour représenter l'image.
+ *
+ * @param fichier chemin du fichier image
+ * @return un objet PngImage ou JpegImage selon le format détecté
+ * @throws IllegalArgumentException si le format du fichier n'est pas supporté
+ */
     private static ImageFile creerImage(Path fichier) {
 
     ImageFileFilter filtre = new ImageFileFilter();
@@ -132,6 +174,12 @@ public class CLI {
 }
 
     
+/**
+ * Vérifie le fichier image, extrait ses métadonnées et les affiche
+ * dans la console.
+ *
+ * @param fichier chemin du fichier image à analyser
+ */
 private static void afficherMetadonnees(Path fichier) {
 
     if (!Files.isRegularFile(fichier)) {
@@ -171,7 +219,14 @@ private static void afficherMetadonnees(Path fichier) {
     }
 }
         
-
+/**
+ * Cache un message dans une image PNG après avoir vérifié
+ * l'existence du fichier et la compatibilité de son format.
+ * Une copie de l'image est créée pour conserver l'original.
+ *
+ * @param fichier chemin du fichier image dans lequel cacher le message
+ * @param message texte à dissimuler dans l'image
+ */
    private static void cacherMessage(Path fichier, String message) {
 
     if (!Files.isRegularFile(fichier)) {
@@ -216,6 +271,13 @@ private static void afficherMetadonnees(Path fichier) {
     }
 }
 
+/**
+ * Extrait le message dissimulé dans un fichier image après avoir
+ * vérifié son existence et la compatibilité de son format.
+ * Affiche ensuite le message extrait dans la console.
+ *
+ * @param fichier chemin du fichier image contenant potentiellement un message
+ */
    private static void extraireMessage(Path fichier) {
 
     if (!Files.isRegularFile(fichier)) {

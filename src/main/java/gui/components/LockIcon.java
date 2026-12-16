@@ -1,3 +1,4 @@
+
 package gui.components;
 
 import java.awt.BasicStroke;
@@ -13,22 +14,49 @@ import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.Icon;
 
-
-
-// Logo ImageSecure : bouclier bleu + cadenas blanc
-
+/**
+ * Classe représentant le logo ImageSecure sous la forme
+ * d'un bouclier coloré contenant un cadenas blanc.
+ *
+ * @version 1.0
+ * @author HAMMOUTENE Saliha, REBAH Katia
+ */
 public class LockIcon implements Icon {
 
+    /**
+     * Couleur supérieure du dégradé du bouclier.
+     */
     private static final Color BLEU_HAUT = new Color(112, 40, 60);
+
+    /**
+     * Couleur inférieure du dégradé du bouclier.
+     */
     private static final Color BLEU_BAS = new Color(132, 45, 67);
 
+    /**
+     * Largeur de l'icône.
+     */
     private final int width;
+
+    /**
+     * Hauteur de l'icône.
+     */
     private final int height;
+
+    /**
+     * Construit une icône avec des dimensions par défaut de 40 x 48 pixels.
+     */
     public LockIcon() {
 
         this(40, 48);
         }
 
+    /**
+     * Construit une icône avec les dimensions spécifiées.
+     *
+     * @param width largeur de l'icône
+     * @param height hauteur de l'icône
+     */
     public LockIcon(int width, int height) {
 
         this.width = width;
@@ -36,6 +64,15 @@ public class LockIcon implements Icon {
 
     }
 
+    /**
+     * Dessine le bouclier et le cadenas à la position indiquée.
+     * Le dessin utilise un dégradé de couleurs et des formes géométriques.
+     *
+     * @param c composant sur lequel l'icône est affichée
+     * @param g contexte graphique utilisé pour le dessin
+     * @param x position horizontale de l'icône
+     * @param y position verticale de l'icône
+     */
     @Override
     public void paintIcon(Component c, Graphics g, int x, int y) {
         Graphics2D g2 = (Graphics2D) g.create();
@@ -46,8 +83,9 @@ public class LockIcon implements Icon {
         double w = width;
         double h = height;
 
-        // ---------- Bouclier ----------
-
+        /**
+         * Création et dessin du bouclier à l'aide d'un tracé personnalisé.
+         */
         Path2D bouclier = new Path2D.Double();
         bouclier.moveTo(w * 0.06, h * 0.08);
         bouclier.quadTo(w * 0.50, h * -0.02, w * 0.94, h * 0.08);
@@ -61,16 +99,19 @@ public class LockIcon implements Icon {
         g2.fill(bouclier);
 
 
-        // ---------- Cadenas (plus gros, centré un peu au-dessus du milieu) ----------
-
+        /**
+         * Définition des dimensions et de la position du corps du cadenas.
+         */
         double cx = w / 2;
         double corpsL = w * 0.46;
         double corpsH = h * 0.30;
         double corpsX = cx - corpsL / 2;
         double corpsY = h * 0.42;
 
-        // anse : deux montants + arrondi en haut, trait épais aux bouts arrondis
-
+        /**
+         * Création de l'anse du cadenas à l'aide de deux montants
+         * et d'un arrondi supérieur.
+         */
         double epaisseur = Math.max(2.0, w * 0.085);
         double gauche = cx - corpsL * 0.30;
         double droite = cx + corpsL * 0.30;
@@ -87,12 +128,14 @@ public class LockIcon implements Icon {
         g2.setStroke(new BasicStroke((float) epaisseur, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2.draw(anse);
 
-        // corps
-
+        /**
+         * Dessin du corps rectangulaire du cadenas avec des coins arrondis.
+         */
         g2.fill(new RoundRectangle2D.Double(corpsX, corpsY, corpsL, corpsH, w * 0.10, w * 0.10));
        
-        // trou de serrure : rond + petite tige
-
+        /**
+         * Création du trou de serrure composé d'un cercle et d'une tige.
+         */
         g2.setColor(BLEU_BAS);
         double r = corpsL * 0.13;
         double cy = corpsY + corpsH * 0.38;
@@ -108,12 +151,22 @@ public class LockIcon implements Icon {
         g2.dispose();
 
     }
+    /**
+     * Retourne la largeur de l'icône.
+     *
+     * @return largeur de l'icône en pixels
+     */
     @Override
    
     public int getIconWidth() {
         return width;
 
     }
+    /**
+     * Retourne la hauteur de l'icône.
+     *
+     * @return hauteur de l'icône en pixels
+     */
     @Override
    
     public int getIconHeight() {
@@ -124,7 +177,3 @@ public class LockIcon implements Icon {
 
 
 }
-
-
-
-
